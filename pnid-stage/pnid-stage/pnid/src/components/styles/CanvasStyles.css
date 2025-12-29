@@ -1,0 +1,723 @@
+.schema-editor-container {
+    display: flex;
+    flex-direction: row;
+    height: 100vh;
+    width: 100%;
+    position: relative;
+}
+
+.canvas-wrapper {
+    flex: 1;
+    position: relative;
+    background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+    overflow: hidden;
+}
+
+.canvas-container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+    position: relative;
+}
+
+/* Barre d'outils du canvas */
+.canvas-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 20px;
+    background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+    border-bottom: 2px solid #e2e8f0;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    z-index: 100;
+    min-height: 60px;
+}
+
+.toolbar-section {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.tool-group {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px;
+    background: #f1f5f9;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+}
+
+.toolbar-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: #64748b;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    position: relative;
+}
+
+.toolbar-btn:hover {
+    background: #e2e8f0;
+    color: #3b82f6;
+    transform: translateY(-1px);
+}
+
+.toolbar-btn.active {
+    background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+    color: white;
+    box-shadow: 0 2px 8px rgba(59, 130, 246, 0.3);
+}
+
+.toolbar-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.toolbar-btn:disabled:hover {
+    background: transparent;
+    color: #64748b;
+}
+
+.toolbar-btn.delete:hover {
+    background: #fef2f2;
+    color: #dc2626;
+}
+
+.toolbar-btn.clear-btn:hover {
+    background: #fef2f2;
+    color: #dc2626;
+}
+
+.toolbar-separator {
+    width: 1px;
+    height: 30px;
+    background: #cbd5e1;
+    margin: 0 8px;
+}
+
+.zoom-display {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 60px;
+    height: 32px;
+    padding: 0 8px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #475569;
+}
+
+.info-section {
+    flex: 1;
+    justify-content: center;
+}
+
+.canvas-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: #64748b;
+}
+
+.element-count {
+    font-weight: 600;
+    color: #3b82f6;
+}
+
+.selection-info {
+    color: #10b981;
+    font-weight: 500;
+}
+
+/* Canvas interactif */
+.interactive-canvas {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+    background:
+            linear-gradient(45deg, #f8fafc 25%, transparent 25%),
+            linear-gradient(-45deg, #f8fafc 25%, transparent 25%),
+            linear-gradient(45deg, transparent 75%, #f8fafc 75%),
+            linear-gradient(-45deg, transparent 75%, #f8fafc 75%);
+    background-size: 20px 20px;
+    background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+    background-color: #ffffff;
+}
+
+.interactive-canvas::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(circle at 50% 50%, rgba(59, 130, 246, 0.05) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Contrôles du canvas (panneau latéral) */
+.canvas-controls {
+    width: 280px;
+    background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+    border-left: 1px solid #e2e8f0;
+    padding: 20px;
+    overflow-y: auto;
+    box-shadow: -2px 0 10px rgba(0, 0, 0, 0.05);
+}
+
+.canvas-controls h4 {
+    font-size: 14px;
+    font-weight: 600;
+    color: #374151;
+    margin: 0 0 12px 0;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.tool-group {
+    margin-bottom: 20px;
+}
+
+.tool-buttons {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.tool-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: 2px solid #e2e8f0;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #64748b;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.tool-btn:hover {
+    border-color: #3b82f6;
+    color: #3b82f6;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.2);
+}
+
+.tool-btn.active {
+    background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+    border-color: #1d4ed8;
+    color: white;
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+}
+
+/* Informations sur l'élément sélectionné */
+.selected-element-info {
+    padding: 16px;
+    background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+    border: 1px solid #10b981;
+    border-radius: 8px;
+    margin-bottom: 16px;
+}
+
+.element-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: #065f46;
+    margin: 0 0 12px 0;
+}
+
+.element-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.action-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.action-btn.duplicate {
+    background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+    color: white;
+}
+
+.action-btn.duplicate:hover {
+    background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(59, 130, 246, 0.3);
+}
+
+.action-btn.delete {
+    background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+    color: white;
+}
+
+.action-btn.delete:hover {
+    background: linear-gradient(135deg, #b91c1c 0%, #991b1b 100%);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(220, 38, 38, 0.3);
+}
+
+/* Contrôles de zoom */
+.zoom-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.zoom-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #64748b;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.zoom-btn:hover {
+    border-color: #3b82f6;
+    color: #3b82f6;
+    background: #f0f9ff;
+}
+
+.zoom-level {
+    min-width: 50px;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 600;
+    color: #374151;
+}
+
+.reset-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #64748b;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.reset-btn:hover {
+    border-color: #10b981;
+    color: #10b981;
+    background: #f0fdf4;
+}
+
+/* Contrôles d'historique */
+.history-controls {
+    display: flex;
+    gap: 8px;
+}
+
+.history-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 12px;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.history-btn:hover:not(:disabled) {
+    border-color: #3b82f6;
+    color: #3b82f6;
+    background: #f0f9ff;
+}
+
+.history-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* Actions du canvas */
+.canvas-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.action-btn.clear {
+    background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+    color: white;
+}
+
+.action-btn.clear:hover {
+    background: linear-gradient(135deg, #b91c1c 0%, #991b1b 100%);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(220, 38, 38, 0.3);
+}
+
+/* Statistiques */
+.stats {
+    font-size: 12px;
+    color: #64748b;
+}
+
+.stats p {
+    margin: 4px 0;
+}
+
+/* Styles pour les images avec actions */
+.image-actions {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.image-item:hover .image-actions {
+    opacity: 1;
+}
+
+.add-to-canvas-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border: none;
+    border-radius: 4px;
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 4px rgba(16, 185, 129, 0.3);
+}
+
+.add-to-canvas-btn:hover {
+    background: linear-gradient(135deg, #059669 0%, #047857 100%);
+    transform: scale(1.1);
+    box-shadow: 0 4px 8px rgba(16, 185, 129, 0.4);
+}
+
+/* Instructions d'utilisation */
+.usage-instructions {
+    margin-top: 8px;
+    padding: 8px;
+    background: #f0fdf4;
+    border-radius: 4px;
+    border: 1px solid #bbf7d0;
+}
+
+.usage-instructions p {
+    font-size: 11px;
+    color: #065f46;
+    margin: 2px 0;
+}
+
+/* Responsive design */
+@media (max-width: 1024px) {
+    .canvas-controls {
+        width: 240px;
+        padding: 16px;
+    }
+
+    .toolbar-section {
+        gap: 4px;
+    }
+
+    .tool-group {
+        gap: 2px;
+    }
+}
+
+@media (max-width: 768px) {
+    .canvas-toolbar {
+        padding: 8px 12px;
+        flex-wrap: wrap;
+        min-height: auto;
+    }
+
+    .toolbar-btn {
+        width: 36px;
+        height: 36px;
+    }
+
+    .zoom-display {
+        min-width: 50px;
+        height: 28px;
+        font-size: 11px;
+    }
+
+    .canvas-info {
+        font-size: 12px;
+    }
+}
+
+
+/* Styles pour le mode dessin */
+
+/* Indicateur d'élément en mode dessin */
+.image-item.drawing-active {
+    background: linear-gradient(135deg, #fef3c7 0%, #fbbf24 100%);
+    border: 2px solid #f59e0b;
+    box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
+    transform: scale(1.02);
+}
+
+.drawing-indicator {
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    color: white;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 4px rgba(245, 158, 11, 0.4);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.8;
+        transform: scale(1.1);
+    }
+}
+
+/* Overlay du mode dessin sur le canvas */
+.drawing-mode-overlay {
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1000;
+    pointer-events: none;
+}
+
+.drawing-mode-indicator {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 20px;
+    background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+    color: white;
+    border-radius: 25px;
+    box-shadow: 0 4px 12px rgba(245, 158, 11, 0.4);
+    font-size: 14px;
+    font-weight: 600;
+    pointer-events: auto;
+    animation: slideDown 0.3s ease-out;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.exit-drawing-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.exit-drawing-btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: scale(1.1);
+}
+
+/* Informations du mode dessin */
+.drawing-mode-info {
+    margin-top: 8px;
+    padding: 8px;
+    background: linear-gradient(135deg, #fef3c7 0%, #fbbf24 100%);
+    border-radius: 4px;
+    border: 1px solid #f59e0b;
+}
+
+.drawing-mode-info p {
+    font-size: 11px;
+    color: #92400e;
+    margin: 2px 0;
+    font-weight: 600;
+}
+
+/* Bouton de sortie du mode dessin dans la toolbar */
+.toolbar-btn.exit-drawing {
+    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    color: white;
+    border: 2px solid #d97706;
+}
+
+.toolbar-btn.exit-drawing:hover {
+    background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+    border-color: #b45309;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(245, 158, 11, 0.3);
+}
+
+/* Information de dessin dans la toolbar */
+.drawing-info {
+    color: #f59e0b;
+    font-weight: 600;
+    background: rgba(245, 158, 11, 0.1);
+    padding: 2px 8px;
+    border-radius: 12px;
+    border: 1px solid rgba(245, 158, 11, 0.3);
+}
+
+/* Curseur en mode dessin */
+.interactive-canvas[style*="crosshair"] {
+    background-image:
+            linear-gradient(45deg, #f8fafc 25%, transparent 25%),
+            linear-gradient(-45deg, #f8fafc 25%, transparent 25%),
+            linear-gradient(45deg, transparent 75%, #f8fafc 75%),
+            linear-gradient(-45deg, transparent 75%, #f8fafc 75%),
+            radial-gradient(circle at center, rgba(245, 158, 11, 0.1) 0%, transparent 50%);
+}
+
+/* Animation pour les éléments en mode dessin */
+.image-item.drawing-active .image-svg {
+    animation: drawingPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes drawingPulse {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.05);
+        opacity: 0.9;
+    }
+}
+
+/* Responsive pour le mode dessin */
+@media (max-width: 768px) {
+    .drawing-mode-indicator {
+        padding: 8px 16px;
+        font-size: 12px;
+        gap: 8px;
+    }
+
+    .exit-drawing-btn {
+        width: 20px;
+        height: 20px;
+    }
+
+    .drawing-indicator {
+        width: 16px;
+        height: 16px;
+    }
+}
+
+
+
+/* Layout avec barre latérale droite */
+.schema-editor-container {
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    grid-template-rows: 1fr auto;
+    height: 100vh;
+    background: #f8fafc;
+}
+
+.canvas-wrapper {
+    grid-column: 1;
+    grid-row: 1;
+    position: relative;
+    overflow: hidden;
+}
+
+.right-bar {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    background: #ffffff;
+    border-left: 1px solid #e5e7eb;
+    overflow-y: auto;
+    z-index: 10;
+}
+
+.bottom-toolbar {
+    grid-column: 1;
+    grid-row: 2;
+    z-index: 20;
+}
+
+/* Responsive pour la barre latérale */
+@media (max-width: 1024px) {
+    .schema-editor-container {
+        grid-template-columns: 1fr 280px;
+    }
+}
+
+@media (max-width: 768px) {
+    .schema-editor-container {
+        grid-template-columns: 1fr;
+        grid-template-rows: 1fr auto auto;
+    }
+
+    .right-bar {
+        grid-column: 1;
+        grid-row: 3;
+        max-height: 300px;
+        border-left: none;
+        border-top: 1px solid #e5e7eb;
+    }
+
+    .bottom-toolbar {
+        grid-row: 2;
+    }
+}

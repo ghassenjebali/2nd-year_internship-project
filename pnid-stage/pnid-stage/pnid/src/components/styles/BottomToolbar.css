@@ -1,0 +1,269 @@
+/* Bottom toolbar container */
+.bottom-toolbar {
+    position: absolute;
+    bottom: 20px;
+    left: 36.5%;               /* perfectly center */
+    transform: translateX(-50%);
+    z-index: 1000;
+    pointer-events: auto;
+    min-width: 240px;        /* compact default width */
+    max-width: 90vw;         /* max width relative to viewport */
+    width: auto;             /* expand as needed */
+    box-sizing: border-box;
+    overflow: visible;       /* show full content */
+}
+
+/* Toolbar main container */
+.toolbar-container {
+    display: inline-flex;     /* inline-flex lets container size to content */
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: saturate(180%) blur(10px);
+    border: 1.2px solid rgba(203, 213, 225, 0.7);
+    border-radius: 12px;
+    box-shadow:
+            0 6px 10px rgba(59, 130, 246, 0.08),
+            0 1px 3px rgba(0, 0, 0, 0.04);
+    min-height: 38px;
+    max-width: 90vw;
+    max-inline-size: 800px;
+    white-space: nowrap;     /* keep buttons on one line */
+}
+
+/* Toolbar sections */
+.tool-section {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.toolbar-divider {
+    width: 1px;
+    height: 22px;
+    background: linear-gradient(to bottom, transparent, #cbd5e1, transparent);
+    margin: 0 6px;
+}
+
+/* Tool buttons */
+.tool-button {
+    flex-shrink: 0;          /* don't shrink */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: #374151;
+    cursor: pointer;
+    transition:
+            background-color 0.25s ease,
+            color 0.25s ease,
+            transform 0.15s ease;
+    position: relative;
+    padding: 0;
+    outline-offset: 2px;
+    outline-color: transparent;
+    white-space: nowrap;
+}
+
+.tool-button svg {
+    width: 65%;
+    height: 65%;
+    stroke-width: 2;
+    fill: none;
+    stroke: currentColor;
+}
+
+.tool-button:hover:not(:disabled) {
+    background-color: #e0e7ff;
+    color: #2563eb;
+    transform: translateY(-1.5px);
+    outline-color: #2563eb;
+}
+
+.tool-button:focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: 2px;
+}
+
+.tool-button.active {
+    background: linear-gradient(135deg, #3b82f6 0%, #1e40af 100%);
+    color: #fff;
+    box-shadow: 0 3px 8px rgba(59, 130, 246, 0.35);
+    transform: translateY(-1px);
+}
+
+.tool-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.tool-button:disabled:hover {
+    background: transparent;
+    color: #374151;
+    outline-color: transparent;
+}
+
+/* Special buttons */
+.tool-button.delete-btn:hover:not(:disabled),
+.tool-button.clear-btn:hover {
+    background: #fef2f2;
+    color: #dc2626;
+}
+
+/* Zoom indicator */
+.zoom-indicator {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 40px;
+    height: 22px;
+    padding: 0 8px;
+    background: #f9fafb;
+    border: 1.2px solid #e2e8f0;
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #374151;
+    margin: 0 3px;
+    user-select: none;
+}
+
+/* Info section */
+.info-section {
+    margin-left: 8px;
+}
+
+.canvas-stats {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #4b5563;
+    user-select: none;
+}
+
+.stat-item {
+    padding: 2px 6px;
+    border-radius: 5px;
+    background: #e0e7ff;
+    color: #2563eb;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.stat-item.selected {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.stat-item.drawing {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+/* Animations */
+@keyframes toolbarSlideUp {
+    from {
+        opacity: 0;
+        transform: translateX(-50%) translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+    }
+}
+
+/* Tooltip */
+.tool-button[title]:hover::after {
+    content: attr(title);
+    position: absolute;
+    bottom: 110%;
+    left: 50%;
+    transform: translateX(-50%);
+    margin-bottom: 6px;
+    padding: 5px 8px;
+    background: rgba(0, 0, 0, 0.75);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 500;
+    border-radius: 5px;
+    white-space: nowrap;
+    z-index: 1001;
+    pointer-events: none;
+    animation: tooltipFadeIn 0.2s ease-out;
+    box-shadow: 0 1px 5px rgba(0, 0, 0, 0.25);
+}
+
+@keyframes tooltipFadeIn {
+    from {
+        opacity: 0;
+        transform: translateX(-50%) translateY(6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+    }
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .toolbar-container {
+        padding: 6px 10px;
+        gap: 6px;
+        min-height: 38px;
+    }
+
+    .tool-button {
+        width: 30px;
+        height: 30px;
+    }
+
+    .tool-button svg {
+        width: 60%;
+        height: 60%;
+        stroke-width: 1.8;
+    }
+
+    .zoom-indicator {
+        min-width: 36px;
+        height: 20px;
+        font-size: 10px;
+        padding: 0 6px;
+    }
+
+    .canvas-stats {
+        font-size: 10px;
+        gap: 6px;
+    }
+
+    .info-section {
+        margin-left: 6px;
+    }
+}
+
+@media (max-width: 480px) {
+    .toolbar-container {
+        max-width: 90vw;
+        white-space: normal; /* allow wrapping on very small screens */
+        display: flex;       /* fallback to flex for wrapping */
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .info-section {
+        order: -1;
+        width: 100%;
+        margin-bottom: 4px;
+        text-align: center;
+    }
+
+    .canvas-stats {
+        justify-content: center;
+    }
+}

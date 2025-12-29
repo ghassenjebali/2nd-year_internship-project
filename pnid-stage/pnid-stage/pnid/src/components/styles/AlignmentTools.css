@@ -1,0 +1,157 @@
+/* AlignmentTools.css */
+.alignment-tools-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10000;
+}
+
+.alignment-tools-container {
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    width: 90%;
+    max-width: 400px;
+    max-height: 80vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.alignment-tools-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px;
+    border-bottom: 1px solid #e5e7eb;
+    background-color: #f9fafb;
+}
+
+.alignment-tools-header h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+    color: #111827;
+}
+
+.alignment-close-btn {
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: #6b7280;
+    padding: 4px 8px;
+    border-radius: 4px;
+    transition: background-color 0.2s;
+}
+
+.alignment-close-btn:hover {
+    background-color: #e5e7eb;
+}
+
+.alignment-tools-content {
+    flex: 1;
+    padding: 16px;
+    overflow-y: auto;
+}
+
+.alignment-no-selection {
+    text-align: center;
+    color: #6b7280;
+    font-style: italic;
+    padding: 32px 16px;
+}
+
+.alignment-section {
+    margin-bottom: 24px;
+}
+
+.alignment-section:last-child {
+    margin-bottom: 0;
+}
+
+.alignment-section h4 {
+    margin: 0 0 12px 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: #374151;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.alignment-buttons {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.alignment-buttons:last-child {
+    margin-bottom: 0;
+}
+
+.alignment-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 12px 8px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    background: white;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-size: 11px;
+    font-weight: 500;
+    color: #374151;
+}
+
+.alignment-btn:hover {
+    background-color: #f3f4f6;
+    border-color: #9ca3af;
+}
+
+.alignment-btn:active {
+    background-color: #e5e7eb;
+    transform: translateY(1px);
+}
+
+.alignment-btn svg {
+    color: #6b7280;
+}
+
+.alignment-tools-footer {
+    padding: 12px 16px;
+    background-color: #f9fafb;
+    border-top: 1px solid #e5e7eb;
+    text-align: center;
+}
+
+.alignment-tools-footer small {
+    color: #6b7280;
+    font-size: 12px;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .alignment-tools-container {
+        width: 95%;
+        max-width: none;
+    }
+
+    .alignment-buttons {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .alignment-btn {
+        padding: 10px 6px;
+        font-size: 10px;
+    }
+}
+

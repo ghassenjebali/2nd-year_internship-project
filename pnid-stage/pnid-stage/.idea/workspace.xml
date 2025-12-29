@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="882ac70f-230b-43b9-943d-963f17d170c5" name="Changes" comment="" />
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/rag_backend/home/ubuntu/rag_backend" />
+  </component>
+  <component name="ProblemsViewState">
+    <option name="selectedTabId" value="ProjectErrors" />
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 3
+}</component>
+  <component name="ProjectId" id="2zdcdqLS25IuSMtiz8hOR8otmKW" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Node.js.ai-response-generator.ts.executor&quot;: &quot;Run&quot;,
+    &quot;Node.js.debug-storage.ts.executor&quot;: &quot;Run&quot;,
+    &quot;Node.js.vector-store.ts.executor&quot;: &quot;Run&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;master&quot;,
+    &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/Users/oumaima/pnid-stage/pnid-rag-chatbot/components&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;ts.external.directory.path&quot;: &quot;C:\\Users\\oumaima\\pnid-stage\\pnid\\node_modules\\typescript\\lib&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  },
+  &quot;keyToStringList&quot;: {
+    &quot;DatabaseDriversLRU&quot;: [
+      &quot;java.sql.Driver&quot;
+    ]
+  }
+}</component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\Users\oumaima\pnid-stage\pnid-rag-chatbot\components" />
+    </key>
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Users\oumaima\pnid-stage\rag_backend" />
+      <recent name="C:\Users\oumaima\pnid-stage\rag_backend\home" />
+      <recent name="C:\Users\oumaima\pnid-stage\src\components" />
+      <recent name="C:\Users\oumaima\pnid-stage\src\config" />
+      <recent name="C:\Users\oumaima\pnid-stage\src\components\Types" />
+    </key>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-js-predefined-d6986cc7102b-1632447f56bf-JavaScript-WS-243.25659.40" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="882ac70f-230b-43b9-943d-963f17d170c5" name="Changes" comment="" />
+      <created>1752064480679</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1752064480679</updated>
+      <workItem from="1752064482006" duration="13481000" />
+      <workItem from="1752143118186" duration="230000" />
+      <workItem from="1752165956365" duration="1364000" />
+      <workItem from="1752179539368" duration="106000" />
+      <workItem from="1752224372878" duration="15623000" />
+      <workItem from="1752251283238" duration="878000" />
+      <workItem from="1752433829428" duration="790000" />
+      <workItem from="1752437429526" duration="109000" />
+      <workItem from="1752480474198" duration="10959000" />
+      <workItem from="1752495213521" duration="9621000" />
+      <workItem from="1752506753010" duration="147000" />
+      <workItem from="1752570708324" duration="10441000" />
+      <workItem from="1752653510785" duration="7970000" />
+      <workItem from="1752674280103" duration="4279000" />
+      <workItem from="1752750537054" duration="1156000" />
+      <workItem from="1753003571550" duration="10062000" />
+      <workItem from="1753017914093" duration="8000" />
+      <workItem from="1753084651950" duration="21972000" />
+      <workItem from="1753174826034" duration="10199000" />
+      <workItem from="1753257802841" duration="21801000" />
+      <workItem from="1753350354103" duration="5544000" />
+      <workItem from="1753689434257" duration="20880000" />
+      <workItem from="1753794567240" duration="513000" />
+      <workItem from="1753867455178" duration="4849000" />
+      <workItem from="1753881214256" duration="9024000" />
+      <workItem from="1754039720346" duration="3253000" />
+      <workItem from="1754128865319" duration="4723000" />
+      <workItem from="1754294312783" duration="21176000" />
+      <workItem from="1754467363067" duration="17343000" />
+      <workItem from="1754899525218" duration="7624000" />
+      <workItem from="1755085745452" duration="312000" />
+      <workItem from="1755504086626" duration="1921000" />
+      <workItem from="1755518848671" duration="6547000" />
+      <workItem from="1755676975683" duration="3545000" />
+      <workItem from="1755681257259" duration="21818000" />
+      <workItem from="1755713465047" duration="4000" />
+      <workItem from="1755962894065" duration="2865000" />
+      <workItem from="1756111392245" duration="542000" />
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+    <option name="exactExcludedFiles">
+      <list>
+        <option value="$PROJECT_DIR$/src/components/SubcategoryList.js" />
+        <option value="$PROJECT_DIR$/src/components/LeftBar.js" />
+        <option value="$PROJECT_DIR$/src/Data/categoriesData.js" />
+      </list>
+    </option>
+  </component>
+  <component name="UnknownFeatures">
+    <option featureType="com.intellij.fileTypeFactory" implementationName="*.py" />
+  </component>
+</project>

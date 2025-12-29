@@ -1,0 +1,7 @@
+pnid-stage/pnid-stage/rag_backend/data/
+*.json
+*.pdf
+*.pkl
+__pycache__/
+venv/
+.env

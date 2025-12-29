@@ -1,0 +1,72 @@
+//------- Text Phrases ------------------------------------
+export {}
+
+export const t_ABOVE = "above";
+export const t_BELOW = "below";
+export const t_HW = "Hazen-Williams";
+export const t_DW = "Darcy-Weisbach";
+export const t_CM = "Chezy-Manning";
+export const t_CHEMICAL = "Chemical";
+export const t_XHEAD = "closed because cannot deliver head";
+export const t_TEMPCLOSED = "temporarily closed";
+export const t_CLOSED = "closed";
+export const t_OPEN = "open";
+export const t_ACTIVE = "active";
+export const t_XFLOW = "open but exceeds maximum flow";
+export const t_XFCV = "open but cannot deliver flow";
+export const t_XPRESSURE = "open but cannot deliver pressure";
+export const t_FILLING = "filling";
+export const t_EMPTYING = "emptying";
+export const t_OVERFLOWING = "overflowing";
+
+export const t_ELEV = "Elevation";
+export const t_DEMAND = "Demand";
+export const t_HEAD = "Head";
+export const t_PRESSURE = "Pressure";
+export const t_QUALITY = "Quality";
+export const t_LENGTH = "Length";
+export const t_DIAM = "Diameter";
+export const t_FLOW = "Flow";
+export const t_VELOCITY = "Velocity";
+export const t_HEADLOSS = "Headloss";
+export const t_LINKQUAL = "Quality";
+export const t_LINKSTATUS = "State";
+export const t_SETTING = "Setting";
+export const t_REACTRATE = "Reaction";
+export const t_FRICTION = "F-Factor";
+
+export const t_NODEID = "Node";
+export const t_LINKID = "Link";
+export const t_PERDAY = "/day";
+
+export const t_JUNCTION = "Junction";
+export const t_RESERVOIR = "Reservoir";
+export const t_TANK = "Tank";
+export const t_PIPE = "Pipe";
+export const t_PUMP = "Pump";
+export const t_VALVE = "Valve";
+export const t_CONTROL = "Control";
+export const t_RULE = "Rule";
+export const t_DEMANDFOR = "Demand for Node";
+export const t_SOURCE = "Source";
+export const t_EMITTER = "Emitter";
+export const t_PATTERN = "Pattern";
+export const t_CURVE = "Curve";
+export const t_STATUS = "Status";
+export const t_ROUGHNESS = "Roughness";
+export const t_ENERGY = "Energy";
+export const t_REACTION = "Reaction";
+export const t_MIXING = "Mixing";
+export const t_REPORT = "Report";
+export const t_TIME = "Times";
+export const t_OPTION = "Options";
+export const t_RULES_SECT = "[RULES] section";
+export const t_HALTED = " EXECUTION HALTED.";
+export const t_FUNCCALL = "function call";
+export const t_CONTINUED = " (continued)";
+export const t_perM3 = "  /m3";
+export const t_perMGAL = "/Mgal";
+export const t_DIFFER = "DIFFERENTIAL";
+export const t_FIXED = "Fixed Demands";
+export const t_POWER = "Power Function";
+export const t_ORIFICE = "Orifice Flow";
